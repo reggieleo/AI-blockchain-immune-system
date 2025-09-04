@@ -1,0 +1,17 @@
+# Use an official Python runtime as a base image
+FROM python:3.9-slim
+
+# Set the working directory
+WORKDIR /app
+
+#Copy the current directory contents into the container
+Copy . .
+
+#Install any needed packages specified in requirements.txt
+RUN pip install --no-cache-dir -r requireents.txt
+
+# Define environment variable
+ENV NAME Immunesytem
+
+#Run app.py when the container launches (we'll create this later)
+CMD ["python", "app.py"
